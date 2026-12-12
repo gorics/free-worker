@@ -36,3 +36,8 @@ git -c user.email=worker@gorics.local -c user.name=gorics-worker commit -q -m "s
 git push -q -f origin worker-setup 2>&1 | tail -3
 
 echo "[setup] done $(date -u +%FT%TZ)"
+
+# postStart 훅이 실행되지 않는 codespace(API 로 만든 것)에서도 워커가 뜨도록 postCreate 에서 직접 띄운다.
+(setsid nohup bash scripts/start.sh --pulled > /tmp/start-boot.log 2>&1 &)
+sleep 2
+echo "[setup] worker boot requested"
