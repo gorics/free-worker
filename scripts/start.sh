@@ -49,3 +49,32 @@ fi
 
 sleep 2
 tail -3 "$LOG" 2>/dev/null || true
+
+# ---- 상태 보고(진단용, worker-state 브랜치) ---------------------------------
+report() {
+  {
+    echo "date: $(date -u +%FT%TZ)"
+    echo "--- env ---"
+    env | grep -E '^(CS_|WORKER)' | sed 's/=.*/=<set>/'
+    echo "--- health ---"
+    curl -s -m 5 http://127.0.0.1:8080/health || echo "health failed"
+    echo
+    echo "--- worker log ---"
+    tail -40 /tmp/gorics-worker.log 2>/dev/null
+    echo "--- tunnel log ---"
+    tail -20 /tmp/cs-tunnel.log 2>/dev/null
+    echo "--- sshd ---"
+    (ss -ltn 2>/dev/null | grep 2222) || echo "no 2222"
+    echo "--- versions ---"
+    python3 -V 2>&1; which ffmpeg; python3 -c 'import supertonic, fastapi; print("imports-ok")' 2>&1 | tail -2
+  } > /tmp/state.txt 2>&1
+  if cd /workspaces/free-worker 2>/dev/null; then
+    cp /tmp/state.txt state.txt
+    git checkout -q -B worker-state 2>/dev/null || true
+    git add state.txt 2>/dev/null
+    git -c user.email=worker@gorics.local -c user.name=gorics-worker \
+        commit -q -m "worker state $(date -u +%FT%TZ)" 2>/dev/null || true
+    git push -q -f origin worker-state 2>&1 | tail -3
+  fi
+}
+(sleep 45; report) > /tmp/report.log 2>&1 &
