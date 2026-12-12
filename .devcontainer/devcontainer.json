@@ -1,8 +1,8 @@
 {
   "name": "gorics-free-worker",
   "image": "mcr.microsoft.com/devcontainers/python:3.12",
-  "postCreateCommand": "bash scripts/setup.sh",
-  "postStartCommand": "git pull --ff-only --quiet || true; bash scripts/start.sh",
+  "postCreateCommand": "bash -lc 'cd /workspaces/free-worker && bash scripts/setup.sh'",
+  "postStartCommand": "bash -lc 'cd /workspaces/free-worker && git pull --ff-only --quiet; bash scripts/start.sh'",
   "forwardPorts": [8080],
   "portsAttributes": {
     "8080": {
