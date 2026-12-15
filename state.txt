@@ -16,3 +16,10 @@ GITHUB_USER=<set>
 WORKER_KEY=<set>
 --- argv ---
 scripts/start.sh --pulled
+--- health ---
+{"ok":true,"ts":1797329723,"host":"codespaces-db47f4","cpus":2,"mem":{"total_mb":7942,"avail_mb":6841},"model_loaded":false,"ffmpeg":"/usr/bin/ffmpeg","locked":true,"rss_mb":51}
+--- worker log ---
+--- tunnel log ---
+Warning: Permanently added '129.225.198.98' (ED25519) to the list of known hosts.
+--- listen ---
+LISTEN 0      2048       127.0.0.1:8080       0.0.0.0:*   
