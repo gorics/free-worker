@@ -1,0 +1,18 @@
+date: 2026-12-15T10:15:13Z
+cwd: /workspaces/free-worker
+--- env ---
+CODESPACES=<set>
+CODESPACE_NAME=<set>
+CS_SSH_KEY_B64=<set>
+CS_SSH_PUB=<set>
+GITHUB_API_URL=<set>
+GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN=<set>
+GITHUB_CODESPACE_TOKEN=<set>
+GITHUB_GRAPHQL_URL=<set>
+GITHUB_REPOSITORY=<set>
+GITHUB_SERVER_URL=<set>
+GITHUB_TOKEN=<set>
+GITHUB_USER=<set>
+WORKER_KEY=<set>
+--- argv ---
+scripts/start.sh --pulled
